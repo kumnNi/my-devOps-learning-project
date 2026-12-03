@@ -24,11 +24,11 @@ jobs:
           
       - name: Build backend
         working-directory: backend
-        run: npm run build
+        run: ./mvnw clean package -DskipTests
         
       - name: Test backend
         working-directory: backend
-        run: ./mvnw clean verify
+        run: ./mvnw test
 
   frontend:
     name: Frontend Build and Test
